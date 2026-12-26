@@ -1,0 +1,160 @@
+{
+ "actions": [],
+ "creation": "2026-10-10 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "enabled",
+  "question",
+  "column_break_a",
+  "frequency",
+  "send_at_hour",
+  "weekday",
+  "day_of_month",
+  "channel",
+  "attach_pdf",
+  "section_r",
+  "recipients",
+  "extra_emails",
+  "section_l",
+  "last_run_on",
+  "last_result"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "question",
+   "fieldtype": "Small Text",
+   "label": "Question",
+   "reqd": 1,
+   "description": "Asked to Bee AI on schedule, with the permissions of the alert owner."
+  },
+  {
+   "fieldname": "column_break_a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "frequency",
+   "fieldtype": "Select",
+   "label": "Frequency",
+   "options": "Daily\nWeekly\nMonthly",
+   "default": "Daily",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "send_at_hour",
+   "fieldtype": "Int",
+   "label": "Send at Hour (0-23)",
+   "default": "9"
+  },
+  {
+   "fieldname": "weekday",
+   "fieldtype": "Select",
+   "label": "Day of Week",
+   "options": "Monday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday",
+   "depends_on": "eval:doc.frequency=='Weekly'"
+  },
+  {
+   "fieldname": "day_of_month",
+   "fieldtype": "Int",
+   "label": "Day of Month",
+   "default": "1",
+   "depends_on": "eval:doc.frequency=='Monthly'"
+  },
+  {
+   "fieldname": "channel",
+   "fieldtype": "Select",
+   "label": "Send By",
+   "options": "Email\nSystem Notification\nSystem Notification and Email\nWhatsApp\nEmail and WhatsApp",
+   "default": "Email",
+   "description": "WhatsApp needs it turned on in Bee AI Settings > WhatsApp & Telegram."
+  },
+  {
+   "fieldname": "attach_pdf",
+   "fieldtype": "Check",
+   "label": "Attach PDF Report (with Charts)",
+   "default": "1",
+   "description": "Email and WhatsApp get the answer as a PDF with its tables and charts."
+  },
+  {
+   "fieldname": "section_r",
+   "fieldtype": "Section Break",
+   "label": "Recipients"
+  },
+  {
+   "fieldname": "recipients",
+   "fieldtype": "Table",
+   "label": "Recipients",
+   "options": "Bee AI Alert Recipient",
+   "description": "Leave empty to send only to yourself."
+  },
+  {
+   "fieldname": "extra_emails",
+   "fieldtype": "Small Text",
+   "label": "Other Email Addresses",
+   "description": "People outside the system, one per line or comma separated. Email only."
+  },
+  {
+   "fieldname": "section_l",
+   "fieldtype": "Section Break",
+   "label": "Last Run"
+  },
+  {
+   "fieldname": "last_run_on",
+   "fieldtype": "Datetime",
+   "label": "Last Run On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_result",
+   "fieldtype": "Long Text",
+   "label": "Last Answer",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-10-10 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Bee Ai",
+ "name": "Bee AI Alert",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1
+  },
+  {
+   "role": "All",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "if_owner": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "hash",
+ "title_field": "title"
+}

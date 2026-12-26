@@ -1,0 +1,109 @@
+{
+ "actions": [],
+ "creation": "2026-10-10 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "role",
+  "daily_limit",
+  "allow_write",
+  "allow_voice",
+  "allow_reports",
+  "allow_notifications",
+  "allow_customization",
+  "allow_upload",
+  "allow_zoho"
+ ],
+ "fields": [
+  {
+   "fieldname": "role",
+   "fieldtype": "Link",
+   "label": "Role",
+   "options": "Role",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "daily_limit",
+   "fieldtype": "Int",
+   "label": "Questions/Day",
+   "in_list_view": 1,
+   "default": "50",
+   "columns": 1,
+   "description": "0 = unlimited"
+  },
+  {
+   "fieldname": "allow_write",
+   "fieldtype": "Check",
+   "label": "Write",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Can create, update, submit and import records (always after Confirm) in the DocTypes allowed under Data Permissions"
+  },
+  {
+   "fieldname": "allow_voice",
+   "fieldtype": "Check",
+   "label": "Voice",
+   "in_list_view": 1,
+   "default": "1",
+   "columns": 1
+  },
+  {
+   "fieldname": "allow_reports",
+   "fieldtype": "Check",
+   "label": "Reports & Docs",
+   "in_list_view": 1,
+   "default": "1",
+   "columns": 1,
+   "description": "Save reports, download PDFs, generate documents"
+  },
+  {
+   "fieldname": "allow_notifications",
+   "fieldtype": "Check",
+   "label": "Notify",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Send notifications and create scheduled alerts"
+  },
+  {
+   "fieldname": "allow_customization",
+   "fieldtype": "Check",
+   "label": "Customize",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Change form fields/labels through chat"
+  },
+  {
+   "fieldname": "allow_upload",
+   "fieldtype": "Check",
+   "label": "Files",
+   "in_list_view": 1,
+   "default": "1",
+   "columns": 1,
+   "description": "Attach Excel/CSV/PDF files in chat"
+  },
+  {
+   "fieldname": "allow_zoho",
+   "fieldtype": "Check",
+   "label": "Zoho",
+   "in_list_view": 1,
+   "default": "1",
+   "columns": 1,
+   "description": "Read Zoho Books / CRM / Inventory data (when the Zoho connector is on)"
+  }
+ ],
+ "links": [],
+ "modified": "2026-10-27 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Bee Ai",
+ "name": "Bee AI Access Rule",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

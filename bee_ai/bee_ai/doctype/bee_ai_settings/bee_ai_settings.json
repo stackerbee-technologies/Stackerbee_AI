@@ -1,113 +1,1140 @@
 {
  "actions": [],
- "allow_rename": 1,
- "creation": "2026-04-29 11:55:46.353028",
+ "creation": "2026-10-10 12:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "chatbot_api_key",
-  "chatbot_model",
+  "general_tab",
+  "enabled",
+  "assistant_name",
+  "answer_language",
+  "column_break_gen",
+  "welcome_message",
+  "business_context",
+  "answer_rules",
+  "model_section",
   "chatbot_endpoint",
+  "chatbot_model",
+  "fallback_model",
+  "chatbot_api_key",
+  "column_break_model",
   "max_tokens",
-  "column_break_ykrg",
+  "temperature",
+  "request_timeout",
+  "reasoning_effort",
+  "backup_tab",
+  "backup_help",
+  "enable_provider_failover",
+  "column_break_backup",
+  "provider_cooldown_minutes",
+  "providers_section",
+  "ai_providers",
+  "offline_section",
+  "offline_help",
+  "offline_mode",
+  "offline_strictness",
+  "column_break_offline",
+  "show_offline_badge",
+  "offline_no_match_message",
+  "access_tab",
+  "access_help",
+  "access_rules",
+  "default_daily_limit",
+  "data_section",
+  "data_access_mode",
+  "write_access_mode",
+  "doctype_rules",
+  "enable_report_tool",
+  "performance_tab",
+  "enable_streaming",
+  "history_turns",
+  "max_rows_to_ai",
+  "max_rows_display",
+  "column_break_perf",
+  "max_tool_rounds",
+  "cache_minutes",
+  "show_suggestions",
+  "show_debug_details",
+  "cost_section",
+  "price_input_per_million",
+  "column_break_cost",
+  "price_output_per_million",
+  "price_currency",
+  "features_tab",
+  "features_help",
+  "enable_reports",
+  "enable_predictions",
+  "enable_document_generation",
+  "column_break_feat",
+  "enable_notifications",
+  "notification_channel",
+  "enable_alerts",
+  "enable_customization",
+  "files_section",
+  "enable_file_upload",
+  "max_upload_mb",
+  "column_break_files",
+  "enable_file_import",
+  "max_import_rows",
+  "tracking_section",
+  "enable_audit_log",
+  "audit_log_days",
+  "column_break_track",
+  "enable_feedback",
+  "enable_saved_prompts",
+  "voice_tab",
+  "enable_voice_input",
+  "enable_voice_output",
+  "voice_language",
+  "voice_language_switch",
+  "column_break_voice",
   "tts_openai_api_key",
   "tts_base_url",
   "tts_model",
   "default_tts_voice",
-  "tts_voice_instructions"
+  "tts_voice_instructions",
+  "messaging_tab",
+  "whatsapp_help",
+  "enable_whatsapp",
+  "whatsapp_phone_number_id",
+  "whatsapp_access_token",
+  "whatsapp_default_country_code",
+  "column_break_wa",
+  "whatsapp_template_name",
+  "whatsapp_template_language",
+  "whatsapp_bot_section",
+  "enable_whatsapp_bot",
+  "whatsapp_webhook_url",
+  "column_break_wab",
+  "whatsapp_verify_token",
+  "whatsapp_app_secret",
+  "telegram_section",
+  "enable_telegram",
+  "telegram_bot_token",
+  "column_break_tg",
+  "telegram_bot_username",
+  "telegram_webhook_secret",
+  "zoho_tab",
+  "zoho_help",
+  "enable_zoho",
+  "zoho_data_center",
+  "zoho_client_id",
+  "zoho_client_secret",
+  "zoho_redirect_url",
+  "column_break_zoho",
+  "zoho_connected_as",
+  "zoho_api_domain",
+  "zoho_accounts_server",
+  "zoho_refresh_token",
+  "zoho_scopes",
+  "zoho_products_section",
+  "enable_zoho_books",
+  "zoho_books_org_name",
+  "zoho_books_org",
+  "enable_zoho_crm",
+  "column_break_zoho_products",
+  "enable_zoho_inventory",
+  "zoho_inventory_org_name",
+  "zoho_inventory_org",
+  "zoho_access_section",
+  "zoho_usage",
+  "zoho_module_mode",
+  "column_break_zoho_access",
+  "zoho_max_records",
+  "zoho_rules_section",
+  "zoho_rules",
+  "appearance_tab",
+  "show_floating_button",
+  "brand_color",
+  "chart_colors",
+  "chart_color",
+  "assistant_logo",
+  "chat_background",
+  "chat_background_image",
+  "chat_background_opacity",
+  "chat_background_in_panel",
+  "column_break_app",
+  "starter_prompts"
  ],
  "fields": [
   {
-   "fieldname": "chatbot_api_key",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Chatbot API Key",
-   "reqd": 1
+   "fieldname": "general_tab",
+   "fieldtype": "Tab Break",
+   "label": "General"
   },
   {
-   "description": "e.g. google/gemini-flash-1.5 or openai/gpt-4o-mini",
-   "fieldname": "chatbot_model",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Chatbot Model",
-   "reqd": 1
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable Bee AI",
+   "default": "1"
   },
   {
-   "default": "https://openrouter.ai/api/v1/chat/completions",
-   "description": "e.g. https://openrouter.ai/api/v1/chat/completions",
+   "fieldname": "assistant_name",
+   "fieldtype": "Data",
+   "label": "Assistant Name",
+   "default": "Bee AI"
+  },
+  {
+   "fieldname": "answer_language",
+   "fieldtype": "Select",
+   "label": "Answer Language",
+   "options": "Same as the question\nEnglish\nHindi\nHinglish",
+   "default": "Same as the question"
+  },
+  {
+   "fieldname": "column_break_gen",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "welcome_message",
+   "fieldtype": "Small Text",
+   "label": "Welcome Message",
+   "description": "Shown on the empty chat screen."
+  },
+  {
+   "fieldname": "business_context",
+   "fieldtype": "Small Text",
+   "label": "About Your Business",
+   "description": "Optional facts the assistant should know, e.g. 'We are a furniture retailer. Our main warehouse is Stores - TZU.' Keep it short: it is sent with every question."
+  },
+  {
+   "fieldname": "answer_rules",
+   "fieldtype": "Small Text",
+   "label": "Answer Rules",
+   "description": "Short corrections the assistant must follow, one per line, e.g. 'Sales means Sales Invoice, not Sales Order.' Add them here or from the Feedback section of the Bee AI Dashboard. Sent with every question."
+  },
+  {
+   "fieldname": "model_section",
+   "fieldtype": "Section Break",
+   "label": "AI Model"
+  },
+  {
    "fieldname": "chatbot_endpoint",
    "fieldtype": "Data",
-   "in_list_view": 1,
    "label": "API Endpoint URL",
-   "reqd": 1
+   "default": "https://openrouter.ai/api/v1/chat/completions",
+   "reqd": 1,
+   "description": "Any OpenAI-compatible endpoint (OpenRouter, OpenAI, Groq, Azure, local)."
   },
   {
-   "description": "Optional: Only if different from Chatbot Key (Chat completion keys from OpenRouter may not work for TTS)",
+   "fieldname": "chatbot_model",
+   "fieldtype": "Data",
+   "label": "Model",
+   "default": "openai/gpt-4o-mini",
+   "reqd": 1,
+   "description": "Must support tool calling, e.g. openai/gpt-4o-mini, openai/gpt-4.1-mini, anthropic/claude-haiku-4.5, google/gemini-2.5-flash."
+  },
+  {
+   "fieldname": "fallback_model",
+   "fieldtype": "Data",
+   "label": "Fallback Model",
+   "description": "Optional. Used when the main model is busy (error 503/429) after two quick retries. Use another model from the same provider; it uses the same endpoint and API key."
+  },
+  {
+   "fieldname": "chatbot_api_key",
+   "fieldtype": "Password",
+   "label": "API Key",
+   "length": 512,
+   "description": "Stored encrypted. Alternatively set bee_ai_api_key in site_config.json."
+  },
+  {
+   "fieldname": "column_break_model",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "max_tokens",
+   "fieldtype": "Int",
+   "label": "Max Answer Tokens",
+   "default": "700",
+   "description": "Upper limit for each AI reply. Lower = cheaper."
+  },
+  {
+   "fieldname": "temperature",
+   "fieldtype": "Float",
+   "label": "Temperature",
+   "default": "0.1",
+   "precision": "2",
+   "description": "Keep low (0-0.2) for accurate answers."
+  },
+  {
+   "fieldname": "request_timeout",
+   "fieldtype": "Int",
+   "label": "Request Timeout (seconds)",
+   "default": "60",
+   "description": "Per AI call. The whole answer is also capped at about 110 seconds so the web request never times out."
+  },
+  {
+   "fieldname": "reasoning_effort",
+   "fieldtype": "Select",
+   "label": "Thinking Level",
+   "options": "Auto\nOff\nMinimal\nLow\nMedium\nHigh",
+   "default": "Auto",
+   "description": "Thinking models (Gemini 2.5/3, o-series, GPT-5) think before answering, which is slow. Auto = Low for Gemini, model default for others. Lower = faster and cheaper."
+  },
+  {
+   "fieldname": "backup_tab",
+   "fieldtype": "Tab Break",
+   "label": "Backup & Offline"
+  },
+  {
+   "fieldname": "backup_help",
+   "fieldtype": "HTML",
+   "options": "<p>Add more AI providers here. If the main AI's key is rejected, its quota or credit runs out, or it is down, Bee AI switches to the next provider in this list automatically. Free options: Gemini, Groq, OpenRouter, or a local <b>Ollama</b> server (no key and no token bill). Click <b>Test Connection</b> to check every provider.</p>"
+  },
+  {
+   "fieldname": "enable_provider_failover",
+   "fieldtype": "Check",
+   "label": "Switch to a Backup AI When the Main One Fails",
+   "default": "1"
+  },
+  {
+   "fieldname": "column_break_backup",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "provider_cooldown_minutes",
+   "fieldtype": "Int",
+   "label": "Skip a Failed AI for (minutes)",
+   "default": "30",
+   "description": "After a rejected key or used-up quota, that AI is skipped for this long (busy or down: 2 minutes). Saving these settings or Test Connection resets it."
+  },
+  {
+   "fieldname": "providers_section",
+   "fieldtype": "Section Break",
+   "label": "Backup AI Providers"
+  },
+  {
+   "fieldname": "ai_providers",
+   "fieldtype": "Table",
+   "label": "Backup AI Providers",
+   "options": "Bee AI Provider",
+   "description": "Tried in this order after the main AI (General > AI Model)."
+  },
+  {
+   "fieldname": "offline_section",
+   "fieldtype": "Section Break",
+   "label": "Offline Answers (Without AI)"
+  },
+  {
+   "fieldname": "offline_help",
+   "fieldtype": "HTML",
+   "options": "<p>When no AI can answer, Bee AI can still answer common data questions (sales, purchases, outstanding, stock, payments, top customers, pending orders...) straight from your ERPNext data, with each user's permissions. Questions that need real understanding (\"why\", \"suggest\", \"create\") get an honest reply with questions that do work. Edit or add ready questions with the <b>Offline Questions</b> button above.</p>"
+  },
+  {
+   "fieldname": "offline_mode",
+   "fieldtype": "Select",
+   "label": "Offline Answers",
+   "options": "Off\nWhen AI is unavailable\nAlways (never use AI)",
+   "default": "When AI is unavailable",
+   "description": "Always: Bee AI never calls an AI and answers only the ready questions (no token cost at all)."
+  },
+  {
+   "fieldname": "offline_strictness",
+   "fieldtype": "Select",
+   "label": "Match Strictness",
+   "options": "Normal\nStrict",
+   "default": "Normal",
+   "description": "Normal answers even if up to 2 words of the question are not understood (it says which). Strict answers only when every word is understood."
+  },
+  {
+   "fieldname": "column_break_offline",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "show_offline_badge",
+   "fieldtype": "Check",
+   "label": "Show \"Offline answer\" Label Under Such Answers",
+   "default": "1"
+  },
+  {
+   "fieldname": "offline_no_match_message",
+   "fieldtype": "Small Text",
+   "label": "Message When a Question Is Not Understood",
+   "description": "Leave empty for the default. Write 'English | Hinglish' to give both."
+  },
+  {
+   "fieldname": "access_tab",
+   "fieldtype": "Tab Break",
+   "label": "Access & Limits"
+  },
+  {
+   "fieldname": "access_help",
+   "fieldtype": "HTML",
+   "options": "<p class='text-muted small'>Add the roles that can use the assistant. A user gets the best permissions from all their listed roles. If this table is empty, every desk user can use it read-only with the default daily limit. System Managers can always use it.</p>"
+  },
+  {
+   "fieldname": "access_rules",
+   "fieldtype": "Table",
+   "label": "Who Can Use Bee AI",
+   "options": "Bee AI Access Rule"
+  },
+  {
+   "fieldname": "default_daily_limit",
+   "fieldtype": "Int",
+   "label": "Default Questions per User per Day",
+   "default": "50",
+   "description": "Used when the table above is empty. 0 = unlimited."
+  },
+  {
+   "fieldname": "data_section",
+   "fieldtype": "Section Break",
+   "label": "Data Permissions"
+  },
+  {
+   "fieldname": "data_access_mode",
+   "fieldtype": "Select",
+   "label": "Data the Assistant Can Read",
+   "options": "All DocTypes the user can read\nOnly DocTypes listed below",
+   "default": "All DocTypes the user can read",
+   "description": "ERPNext role permissions and user permissions always apply on top of this. Users never see data they could not open themselves."
+  },
+  {
+   "fieldname": "write_access_mode",
+   "fieldtype": "Select",
+   "label": "Data the Assistant Can Change",
+   "options": "Only DocTypes listed below\nAny DocType the user's ERPNext role allows",
+   "default": "Only DocTypes listed below",
+   "description": "Only for roles with Write ticked above. 'Any DocType' lets the assistant create, update and submit wherever the user's own ERPNext role permissions allow (system DocTypes stay blocked); a DocType listed below always follows its own ticks. The user always confirms before anything is saved."
+  },
+  {
+   "fieldname": "doctype_rules",
+   "fieldtype": "Table",
+   "label": "DocType Permissions",
+   "options": "Bee AI DocType Rule",
+   "description": "Tick Create / Update / Submit to let the assistant do that here (only for roles with Write). ERPNext role permissions still apply, and the user always confirms before anything is saved. Leave Read unticked to hide a DocType."
+  },
+  {
+   "fieldname": "enable_report_tool",
+   "fieldtype": "Check",
+   "label": "Allow Running Standard Reports",
+   "default": "1",
+   "description": "Lets the assistant run reports such as Accounts Receivable or Stock Balance."
+  },
+  {
+   "fieldname": "performance_tab",
+   "fieldtype": "Tab Break",
+   "label": "Speed & Tokens"
+  },
+  {
+   "fieldname": "enable_streaming",
+   "fieldtype": "Check",
+   "label": "Stream Answers (Show Text While It Is Written)",
+   "default": "1",
+   "description": "The answer appears word by word, like ChatGPT, instead of all at once. Uses Frappe's realtime (socket.io) service, which runs by default. If it is not running, answers still appear when complete."
+  },
+  {
+   "fieldname": "history_turns",
+   "fieldtype": "Int",
+   "label": "Remember Last N Questions",
+   "default": "3",
+   "description": "Earlier questions sent for context. Lower = fewer tokens."
+  },
+  {
+   "fieldname": "max_rows_to_ai",
+   "fieldtype": "Int",
+   "label": "Rows Sent to AI per Lookup",
+   "default": "25",
+   "description": "The user still sees all rows in the table; the AI only reads this many."
+  },
+  {
+   "fieldname": "max_rows_display",
+   "fieldtype": "Int",
+   "label": "Max Rows Shown in Tables",
+   "default": "200"
+  },
+  {
+   "fieldname": "column_break_perf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "max_tool_rounds",
+   "fieldtype": "Int",
+   "label": "Max Lookups per Question",
+   "default": "6"
+  },
+  {
+   "fieldname": "cache_minutes",
+   "fieldtype": "Int",
+   "label": "Reuse Same Answer for (minutes)",
+   "default": "10",
+   "description": "Same question by the same user within this time is answered from cache at zero cost. 0 = off."
+  },
+  {
+   "fieldname": "show_suggestions",
+   "fieldtype": "Check",
+   "label": "Show Follow-up Suggestions",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_debug_details",
+   "fieldtype": "Check",
+   "label": "Show Lookup Details Under Answers",
+   "default": "0",
+   "description": "For admins while testing: shows which data was checked."
+  },
+  {
+   "fieldname": "cost_section",
+   "fieldtype": "Section Break",
+   "label": "Cost Estimate"
+  },
+  {
+   "fieldname": "price_input_per_million",
+   "fieldtype": "Float",
+   "label": "Price per 1M Prompt Tokens",
+   "precision": "4",
+   "description": "From your AI provider's price list, in your billing currency. Used only for the cost estimate on the Bee AI Dashboard."
+  },
+  {
+   "fieldname": "column_break_cost",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "price_output_per_million",
+   "fieldtype": "Float",
+   "label": "Price per 1M Answer Tokens",
+   "precision": "4"
+  },
+  {
+   "fieldname": "price_currency",
+   "fieldtype": "Link",
+   "label": "Price Currency",
+   "options": "Currency",
+   "default": "USD"
+  },
+  {
+   "fieldname": "features_tab",
+   "fieldtype": "Tab Break",
+   "label": "Features"
+  },
+  {
+   "fieldname": "features_help",
+   "fieldtype": "HTML",
+   "options": "<p class='text-muted small'>Turn features on for the whole site here, then allow them per role in Access &amp; Limits.</p>"
+  },
+  {
+   "fieldname": "enable_reports",
+   "fieldtype": "Check",
+   "label": "Reports & PDF Download",
+   "default": "1",
+   "description": "Users can save an answer with its tables and charts as a report and download it as PDF."
+  },
+  {
+   "fieldname": "enable_predictions",
+   "fieldtype": "Check",
+   "label": "Predictions (Forecasts)",
+   "default": "1",
+   "description": "The assistant can forecast future values (e.g. next month's sales) from past data, with a likely range."
+  },
+  {
+   "fieldname": "enable_document_generation",
+   "fieldtype": "Check",
+   "label": "Document Generation",
+   "default": "1",
+   "description": "The assistant can write letters, reminders, summaries etc. as downloadable PDF files."
+  },
+  {
+   "fieldname": "column_break_feat",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "enable_notifications",
+   "fieldtype": "Check",
+   "label": "Send Notifications from Chat",
+   "default": "0",
+   "description": "Users with Allow Notifications can ask the assistant to notify people. Always confirmed before sending."
+  },
+  {
+   "fieldname": "notification_channel",
+   "fieldtype": "Select",
+   "label": "Notification Channel",
+   "options": "System Notification\nEmail\nSystem Notification and Email",
+   "default": "System Notification",
+   "depends_on": "enable_notifications"
+  },
+  {
+   "fieldname": "enable_alerts",
+   "fieldtype": "Check",
+   "label": "Scheduled Alerts",
+   "default": "0",
+   "description": "e.g. 'Every morning send me yesterday's sales'. Each run counts as one question for the alert owner."
+  },
+  {
+   "fieldname": "enable_customization",
+   "fieldtype": "Check",
+   "label": "UI Customization from Chat",
+   "default": "0",
+   "description": "Users with Allow Customization can add fields, rename labels, hide/show or make fields mandatory on forms. Always confirmed; no code changes."
+  },
+  {
+   "fieldname": "files_section",
+   "fieldtype": "Section Break",
+   "label": "Files (Excel / CSV / PDF)"
+  },
+  {
+   "fieldname": "enable_file_upload",
+   "fieldtype": "Check",
+   "label": "Attach Files in Chat",
+   "default": "1",
+   "description": "Users can attach an Excel, CSV, PDF or text file and ask questions about it. Allowed per role with the Files column in Access & Limits."
+  },
+  {
+   "fieldname": "max_upload_mb",
+   "fieldtype": "Int",
+   "label": "Max File Size (MB)",
+   "default": "5",
+   "depends_on": "enable_file_upload"
+  },
+  {
+   "fieldname": "column_break_files",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "enable_file_import",
+   "fieldtype": "Check",
+   "label": "Import Rows from Excel/CSV",
+   "default": "0",
+   "depends_on": "enable_file_upload",
+   "description": "e.g. 'Create these customers from the sheet' or 'Update these items' prices from this file'. Creates or updates one record per row, only after Confirm, only for users with Write and DocTypes allowed above. Failed rows are listed with ERPNext's reason."
+  },
+  {
+   "fieldname": "max_import_rows",
+   "fieldtype": "Int",
+   "label": "Max Rows per Import",
+   "default": "500",
+   "depends_on": "enable_file_import"
+  },
+  {
+   "fieldname": "tracking_section",
+   "fieldtype": "Section Break",
+   "label": "Tracking & Feedback"
+  },
+  {
+   "fieldname": "enable_audit_log",
+   "fieldtype": "Check",
+   "label": "Audit Log",
+   "default": "1",
+   "description": "Records every question: who asked, which data was read, what was changed, tokens and time. See Bee AI Audit Log and the Bee AI Dashboard."
+  },
+  {
+   "fieldname": "audit_log_days",
+   "fieldtype": "Int",
+   "label": "Keep Audit Log for (days)",
+   "default": "180",
+   "depends_on": "enable_audit_log",
+   "description": "Older entries are deleted daily. 0 = keep forever."
+  },
+  {
+   "fieldname": "column_break_track",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "enable_feedback",
+   "fieldtype": "Check",
+   "label": "Ask Why on Thumbs Down",
+   "default": "1",
+   "description": "When a user marks an answer as wrong, ask them what was wrong. Admins review these on the Bee AI Dashboard."
+  },
+  {
+   "fieldname": "enable_saved_prompts",
+   "fieldtype": "Check",
+   "label": "Saved Questions",
+   "default": "1",
+   "description": "Users can save questions they ask often and run them again in one click."
+  },
+  {
+   "fieldname": "voice_tab",
+   "fieldtype": "Tab Break",
+   "label": "Voice"
+  },
+  {
+   "fieldname": "enable_voice_input",
+   "fieldtype": "Check",
+   "label": "Enable Voice Input (Speak a Question)",
+   "default": "1",
+   "description": "Uses the browser's speech recognition. Free."
+  },
+  {
+   "fieldname": "enable_voice_output",
+   "fieldtype": "Check",
+   "label": "Enable Voice Output (Read Answers Aloud)",
+   "default": "0"
+  },
+  {
+   "fieldname": "voice_language",
+   "fieldtype": "Select",
+   "label": "Voice Language",
+   "options": "en-IN\nhi-IN\nen-US\nen-GB",
+   "default": "en-IN",
+   "description": "Default language for speaking and listening. hi-IN understands Hindi and Hinglish. Answers written in Hindi are always read aloud in a Hindi voice."
+  },
+  {
+   "fieldname": "voice_language_switch",
+   "fieldtype": "Check",
+   "label": "Let Users Switch Voice Language (EN / हिं)",
+   "default": "1",
+   "description": "Shows a small EN / हिं button next to the mic. Each user's choice is remembered in their browser."
+  },
+  {
+   "fieldname": "column_break_voice",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "tts_openai_api_key",
    "fieldtype": "Password",
-   "label": "TTS OpenAI API Key"
+   "label": "TTS API Key",
+   "length": 512,
+   "description": "Optional. Without it the browser's free voice is used."
   },
   {
-   "default": "https://api.openai.com/v1",
-   "description": "Default: https://api.openai.com/v1. Only change if using an OpenAI-compatible TTS provider.",
    "fieldname": "tts_base_url",
    "fieldtype": "Data",
-   "label": "TTS API Base URL"
+   "label": "TTS API Base URL",
+   "default": "https://api.openai.com/v1"
   },
   {
-   "default": "tts-1",
-   "description": "e.g. tts-1 or gpt-4o-mini-tts",
    "fieldname": "tts_model",
    "fieldtype": "Data",
-   "label": "TTS Model"
+   "label": "TTS Model",
+   "default": "gpt-4o-mini-tts"
   },
   {
-   "default": "alloy",
    "fieldname": "default_tts_voice",
    "fieldtype": "Select",
-   "label": "Default TTS Voice",
-   "options": "alloy\necho\nfable\nonyx\nnova\nshimmer\ncoral\nsage\nash\nballad\nverse"
+   "label": "TTS Voice",
+   "options": "alloy\necho\nfable\nonyx\nnova\nshimmer\ncoral\nsage\nash\nballad\nverse",
+   "default": "alloy"
   },
   {
-   "description": "Behavioral prompt for advanced models (e.g. gpt-4o-mini-tts). Helps with tone, pacing, and emotion.",
    "fieldname": "tts_voice_instructions",
    "fieldtype": "Small Text",
    "label": "TTS Voice Instructions"
   },
   {
-   "fieldname": "max_tokens",
-   "fieldtype": "Int",
-   "label": "Max Tokens"
+   "fieldname": "messaging_tab",
+   "fieldtype": "Tab Break",
+   "label": "WhatsApp & Telegram"
   },
   {
-   "fieldname": "column_break_ykrg",
+   "fieldname": "whatsapp_help",
+   "fieldtype": "HTML",
+   "options": "<p class='text-muted small'>WhatsApp uses Meta's WhatsApp Cloud API. Create an app at developers.facebook.com, add the WhatsApp product and copy the Phone Number ID and a permanent access token here. Users are matched by the Mobile No on their User record.</p>"
+  },
+  {
+   "fieldname": "enable_whatsapp",
+   "fieldtype": "Check",
+   "label": "Enable WhatsApp",
+   "default": "0",
+   "description": "Send scheduled reports by WhatsApp."
+  },
+  {
+   "fieldname": "whatsapp_phone_number_id",
+   "fieldtype": "Data",
+   "label": "Phone Number ID",
+   "depends_on": "enable_whatsapp"
+  },
+  {
+   "fieldname": "whatsapp_access_token",
+   "fieldtype": "Password",
+   "label": "Access Token",
+   "length": 1024,
+   "depends_on": "enable_whatsapp"
+  },
+  {
+   "fieldname": "whatsapp_default_country_code",
+   "fieldtype": "Data",
+   "label": "Default Country Code",
+   "default": "91",
+   "depends_on": "enable_whatsapp",
+   "description": "Added to 10-digit mobile numbers."
+  },
+  {
+   "fieldname": "column_break_wa",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "whatsapp_template_name",
+   "fieldtype": "Data",
+   "label": "Report Template Name",
+   "depends_on": "enable_whatsapp",
+   "description": "WhatsApp only lets a business message someone first with an approved template. Create a Utility template with a Document header and one body variable {{1}} (the report title), and enter its name here. Without it, reports reach only people who messaged your number in the last 24 hours."
+  },
+  {
+   "fieldname": "whatsapp_template_language",
+   "fieldtype": "Data",
+   "label": "Template Language Code",
+   "default": "en",
+   "depends_on": "enable_whatsapp"
+  },
+  {
+   "fieldname": "whatsapp_bot_section",
+   "fieldtype": "Section Break",
+   "label": "WhatsApp Bot (Answer Questions on WhatsApp)",
+   "depends_on": "enable_whatsapp"
+  },
+  {
+   "fieldname": "enable_whatsapp_bot",
+   "fieldtype": "Check",
+   "label": "Answer Questions Sent on WhatsApp",
+   "default": "0",
+   "description": "Users message your WhatsApp number and get answers, with their own ERPNext permissions and daily limits. A user is recognised by the Mobile No on their User record (or a Bee AI Bot Link)."
+  },
+  {
+   "fieldname": "whatsapp_webhook_url",
+   "fieldtype": "Data",
+   "label": "Webhook URL (copy into Meta)",
+   "read_only": 1,
+   "depends_on": "enable_whatsapp_bot"
+  },
+  {
+   "fieldname": "column_break_wab",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "whatsapp_verify_token",
+   "fieldtype": "Data",
+   "label": "Webhook Verify Token",
+   "depends_on": "enable_whatsapp_bot",
+   "description": "Any secret word. Enter the same word in Meta when you add the webhook."
+  },
+  {
+   "fieldname": "whatsapp_app_secret",
+   "fieldtype": "Password",
+   "label": "App Secret",
+   "length": 256,
+   "depends_on": "enable_whatsapp_bot",
+   "description": "From Meta app settings > Basic. Used to check that messages really come from WhatsApp."
+  },
+  {
+   "fieldname": "telegram_section",
+   "fieldtype": "Section Break",
+   "label": "Telegram Bot"
+  },
+  {
+   "fieldname": "enable_telegram",
+   "fieldtype": "Check",
+   "label": "Answer Questions on Telegram",
+   "default": "0",
+   "description": "Create a bot with @BotFather, paste its token, save, then click Connect Telegram at the top. Users link their own Telegram from the Bee AI chat (Telegram link at the bottom of the sidebar)."
+  },
+  {
+   "fieldname": "telegram_bot_token",
+   "fieldtype": "Password",
+   "label": "Bot Token",
+   "length": 256,
+   "depends_on": "enable_telegram"
+  },
+  {
+   "fieldname": "column_break_tg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "telegram_bot_username",
+   "fieldtype": "Data",
+   "label": "Bot Username",
+   "read_only": 1,
+   "depends_on": "enable_telegram"
+  },
+  {
+   "fieldname": "telegram_webhook_secret",
+   "fieldtype": "Data",
+   "label": "Webhook Secret",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "zoho_tab",
+   "fieldtype": "Tab Break",
+   "label": "Zoho"
+  },
+  {
+   "fieldname": "zoho_help",
+   "fieldtype": "HTML",
+   "options": "<div class='text-muted small'><b>Connect Bee AI to Zoho in 4 steps</b><ol><li>Open <a href='https://api-console.zoho.com/' target='_blank' rel='noopener'>Zoho API Console</a> (use the same region as your Zoho account), click <i>Add Client</i> &gt; <i>Server-based Applications</i>.</li><li>Homepage URL = this site's address. Authorized Redirect URI = the <b>Redirect URL</b> shown below (save once to see it).</li><li>Paste the Client ID and Client Secret here, choose the Data Center and the Zoho products, and save.</li><li>Click <b>Zoho &gt; Connect Zoho</b> at the top, sign in to Zoho and click Accept. For Books / Inventory, choose the organization if asked.</li></ol>Bee AI only reads from Zoho. It uses the Zoho user who connected, so decide who may see Zoho data with the Zoho column in Access &amp; Limits and the Zoho Module Rules below.</div>"
+  },
+  {
+   "fieldname": "enable_zoho",
+   "fieldtype": "Check",
+   "label": "Enable Zoho Connector",
+   "default": "0",
+   "description": "Lets Bee AI answer questions from Zoho Books, Zoho CRM and Zoho Inventory."
+  },
+  {
+   "fieldname": "zoho_data_center",
+   "fieldtype": "Select",
+   "label": "Data Center",
+   "options": "India (zoho.in)\nUnited States (zoho.com)\nEurope (zoho.eu)\nAustralia (zoho.com.au)\nJapan (zoho.jp)\nCanada (zohocloud.ca)\nSaudi Arabia (zoho.sa)\nChina (zoho.com.cn)",
+   "default": "India (zoho.in)",
+   "depends_on": "enable_zoho",
+   "description": "Where your Zoho account lives. Check the address you use to log in: zoho.in = India, zoho.com = US, and so on."
+  },
+  {
+   "fieldname": "zoho_client_id",
+   "fieldtype": "Data",
+   "label": "Client ID",
+   "depends_on": "enable_zoho"
+  },
+  {
+   "fieldname": "zoho_client_secret",
+   "fieldtype": "Password",
+   "label": "Client Secret",
+   "length": 256,
+   "depends_on": "enable_zoho"
+  },
+  {
+   "fieldname": "zoho_redirect_url",
+   "fieldtype": "Data",
+   "label": "Redirect URL (copy into Zoho API Console)",
+   "read_only": 1,
+   "depends_on": "enable_zoho"
+  },
+  {
+   "fieldname": "column_break_zoho",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "zoho_connected_as",
+   "fieldtype": "Data",
+   "label": "Connection",
+   "read_only": 1,
+   "depends_on": "enable_zoho",
+   "description": "Empty = not connected yet. Click Zoho > Connect Zoho at the top."
+  },
+  {
+   "fieldname": "zoho_api_domain",
+   "fieldtype": "Data",
+   "label": "Zoho API Domain",
+   "read_only": 1,
+   "depends_on": "zoho_connected_as",
+   "description": "Set by Zoho when you connect."
+  },
+  {
+   "fieldname": "zoho_accounts_server",
+   "fieldtype": "Data",
+   "label": "Zoho Accounts Server",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "zoho_refresh_token",
+   "fieldtype": "Password",
+   "label": "Zoho Refresh Token",
+   "length": 512,
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "zoho_scopes",
+   "fieldtype": "Small Text",
+   "label": "OAuth Scopes (advanced)",
+   "depends_on": "enable_zoho",
+   "description": "Leave empty: Bee AI asks Zoho for read-only access to the products ticked below. Only change if Zoho support asks you to."
+  },
+  {
+   "fieldname": "zoho_products_section",
+   "fieldtype": "Section Break",
+   "label": "Zoho Products",
+   "depends_on": "enable_zoho"
+  },
+  {
+   "fieldname": "enable_zoho_books",
+   "fieldtype": "Check",
+   "label": "Zoho Books",
+   "default": "0",
+   "description": "Invoices, bills, payments, customers, vendors, expenses, items, accounts."
+  },
+  {
+   "fieldname": "zoho_books_org_name",
+   "fieldtype": "Data",
+   "label": "Books Organization",
+   "read_only": 1,
+   "depends_on": "enable_zoho_books",
+   "description": "Click Zoho > Choose Books Organization at the top."
+  },
+  {
+   "fieldname": "zoho_books_org",
+   "fieldtype": "Data",
+   "label": "Books Organization ID",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "enable_zoho_crm",
+   "fieldtype": "Check",
+   "label": "Zoho CRM",
+   "default": "0",
+   "description": "Leads, contacts, accounts, deals, tasks, calls, quotes and custom modules."
+  },
+  {
+   "fieldname": "column_break_zoho_products",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "enable_zoho_inventory",
+   "fieldtype": "Check",
+   "label": "Zoho Inventory",
+   "default": "0",
+   "description": "Items and stock, sales orders, packages, shipments, purchase orders, warehouses."
+  },
+  {
+   "fieldname": "zoho_inventory_org_name",
+   "fieldtype": "Data",
+   "label": "Inventory Organization",
+   "read_only": 1,
+   "depends_on": "enable_zoho_inventory",
+   "description": "Click Zoho > Choose Inventory Organization at the top."
+  },
+  {
+   "fieldname": "zoho_inventory_org",
+   "fieldtype": "Data",
+   "label": "Inventory Organization ID",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "zoho_access_section",
+   "fieldtype": "Section Break",
+   "label": "Zoho Data Access",
+   "depends_on": "enable_zoho"
+  },
+  {
+   "fieldname": "zoho_usage",
+   "fieldtype": "Select",
+   "label": "When to Use Zoho",
+   "options": "AI decides\nOnly when the user says Zoho\nZoho first (main data source)",
+   "default": "AI decides",
+   "description": "AI decides: Zoho for Zoho questions and Zoho-only data (like CRM deals), ERPNext for the rest. Zoho first: for clients who keep their business data in Zoho."
+  },
+  {
+   "fieldname": "zoho_module_mode",
+   "fieldtype": "Select",
+   "label": "Zoho Modules Bee AI May Read",
+   "options": "All modules of the ticked products\nOnly modules listed below",
+   "default": "All modules of the ticked products"
+  },
+  {
+   "fieldname": "column_break_zoho_access",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "zoho_max_records",
+   "fieldtype": "Int",
+   "label": "Max Zoho Records per Question",
+   "default": "2000",
+   "description": "Totals from Books and Inventory are added up from the records read (CRM totals come from Zoho itself). More records = slower answers and more Zoho API calls."
+  },
+  {
+   "fieldname": "zoho_rules_section",
+   "fieldtype": "Section Break",
+   "label": "Zoho Module Rules",
+   "depends_on": "enable_zoho"
+  },
+  {
+   "fieldname": "zoho_rules",
+   "fieldtype": "Table",
+   "label": "Zoho Module Rules",
+   "options": "Bee AI Zoho Rule",
+   "description": "Untick Read to hide a module, or list roles to limit it, e.g. Zoho Books / bills / Accounts Manager. With 'Only modules listed below', only these modules are used."
+  },
+  {
+   "fieldname": "appearance_tab",
+   "fieldtype": "Tab Break",
+   "label": "Appearance"
+  },
+  {
+   "fieldname": "show_floating_button",
+   "fieldtype": "Check",
+   "label": "Show Floating Chat Button on Every Page",
+   "default": "1"
+  },
+  {
+   "fieldname": "brand_color",
+   "fieldtype": "Color",
+   "label": "Brand Colour",
+   "description": "Background behind the assistant logo (sidebar, chat avatar and floating button). Charts have their own setting below."
+  },
+  {
+   "fieldname": "chart_colors",
+   "fieldtype": "Select",
+   "label": "Chart Colours",
+   "options": "Multi-colour\nOne colour",
+   "default": "Multi-colour",
+   "description": "Multi-colour gives each bar and each series its own colour. One colour uses the Chart Colour below for every chart."
+  },
+  {
+   "fieldname": "chart_color",
+   "fieldtype": "Color",
+   "label": "Chart Colour",
+   "depends_on": "eval:doc.chart_colors=='One colour'",
+   "description": "Used for chat charts and PDF report charts. Leave empty for blue."
+  },
+  {
+   "fieldname": "assistant_logo",
+   "fieldtype": "Attach Image",
+   "label": "Assistant Logo",
+   "description": "Square image shown instead of the bee icon."
+  },
+  {
+   "fieldname": "chat_background",
+   "fieldtype": "Check",
+   "label": "Show Background Image on Chat Page",
+   "default": "1",
+   "description": "Decorative image along the bottom of the full-page chat (/app/bee-ai), behind messages and the input box."
+  },
+  {
+   "fieldname": "chat_background_image",
+   "fieldtype": "Attach Image",
+   "label": "Chat Background Image",
+   "depends_on": "eval:doc.chat_background",
+   "description": "Leave empty for the built-in wave and robot image. Use a wide image with a transparent top (about 3:1)."
+  },
+  {
+   "fieldname": "chat_background_opacity",
+   "fieldtype": "Int",
+   "label": "Chat Background Strength (%)",
+   "default": "100",
+   "depends_on": "eval:doc.chat_background",
+   "description": "100 = full image. Lower it if text over the image is hard to read. Dark theme automatically shows it at half strength."
+  },
+  {
+   "fieldname": "chat_background_in_panel",
+   "fieldtype": "Check",
+   "label": "Also Show in Floating Chat Panel",
+   "default": "0",
+   "depends_on": "eval:doc.chat_background"
+  },
+  {
+   "fieldname": "column_break_app",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "starter_prompts",
+   "fieldtype": "Table",
+   "label": "Starter Questions",
+   "options": "Bee AI Starter Prompt",
+   "description": "Shown on the empty chat screen. Leave empty for the defaults."
   }
  ],
- "grid_page_length": 50,
- "index_web_pages_for_search": 1,
- "issingle": 1,
  "links": [],
- "modified": "2026-05-18 11:30:03.004844",
+ "modified": "2026-10-28 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Bee Ai",
  "name": "Bee AI Settings",
  "owner": "Administrator",
  "permissions": [
   {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
    "create": 1,
    "delete": 1,
-   "email": 1,
    "print": 1,
-   "read": 1,
-   "role": "System Manager",
-   "share": 1,
-   "write": 1
+   "email": 1,
+   "share": 1
   }
  ],
  "row_format": "Dynamic",
- "rows_threshold_for_grid_search": 20,
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "issingle": 1
 }

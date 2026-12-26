@@ -1,0 +1,271 @@
+{
+ "actions": [],
+ "creation": "2026-10-27 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "enabled",
+  "example_question",
+  "column_break_main",
+  "priority",
+  "is_standard",
+  "intent_key",
+  "match_section",
+  "keywords",
+  "optional_words",
+  "column_break_match",
+  "exclude_words",
+  "name_fields",
+  "requires_name",
+  "lookup_section",
+  "document_type",
+  "result_type",
+  "value_field",
+  "group_by",
+  "trend_unit",
+  "list_fields",
+  "order_by",
+  "row_limit",
+  "column_break_lookup",
+  "date_field",
+  "default_period",
+  "filters",
+  "answer_section",
+  "answer_template",
+  "column_break_answer",
+  "answer_template_hinglish",
+  "suggestions"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Question Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "example_question",
+   "fieldtype": "Data",
+   "label": "Example Question",
+   "in_list_view": 1,
+   "description": "Shown as a suggestion when a question is not understood. Write 'English | Hinglish' to give both."
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Int",
+   "label": "Priority",
+   "default": "0",
+   "description": "When two ready questions match equally well, the higher priority wins"
+  },
+  {
+   "fieldname": "is_standard",
+   "fieldtype": "Check",
+   "label": "Comes with Bee AI",
+   "read_only": 1,
+   "description": "Bee AI never overwrites your changes; it only adds ready questions that are missing"
+  },
+  {
+   "fieldname": "intent_key",
+   "fieldtype": "Data",
+   "label": "Key",
+   "read_only": 1,
+   "hidden": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "match_section",
+   "fieldtype": "Section Break",
+   "label": "Words to Match"
+  },
+  {
+   "fieldname": "keywords",
+   "fieldtype": "Small Text",
+   "label": "Required Words",
+   "reqd": 1,
+   "description": "One group per line, alternatives separated by commas. Every line must appear in the question. Example:<br>sales, bikri, revenue<br>top, best, sabse"
+  },
+  {
+   "fieldname": "optional_words",
+   "fieldtype": "Small Text",
+   "label": "Other Words It Understands",
+   "description": "Words that may appear but are not required (comma separated). Unknown words make the match fail, so list common ones here."
+  },
+  {
+   "fieldname": "column_break_match",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "exclude_words",
+   "fieldtype": "Small Text",
+   "label": "Not When These Words Appear",
+   "description": "Comma separated. Lets a more specific ready question win, e.g. 'top' for total sales."
+  },
+  {
+   "fieldname": "name_fields",
+   "fieldtype": "Data",
+   "label": "Find Names For",
+   "description": "Link fields to look up names typed in the question, e.g. customer, supplier, item_code or Sales Invoice Item.item_code"
+  },
+  {
+   "fieldname": "requires_name",
+   "fieldtype": "Check",
+   "label": "Only When a Name Is Found",
+   "default": "0"
+  },
+  {
+   "fieldname": "lookup_section",
+   "fieldtype": "Section Break",
+   "label": "What to Look Up"
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Link",
+   "label": "DocType",
+   "options": "DocType",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "result_type",
+   "fieldtype": "Select",
+   "label": "Answer Type",
+   "options": "Total\nTop List\nTrend\nRecords",
+   "default": "Total",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Total: one sum and count. Top List: biggest values grouped by a field. Trend: values per month/week. Records: a list of documents."
+  },
+  {
+   "fieldname": "value_field",
+   "fieldtype": "Data",
+   "label": "Value Field",
+   "description": "Number to add up, e.g. grand_total, outstanding_amount, actual_qty or Sales Invoice Item.amount. Leave empty to count documents."
+  },
+  {
+   "fieldname": "group_by",
+   "fieldtype": "Data",
+   "label": "Group By",
+   "depends_on": "eval:doc.result_type=='Top List'",
+   "description": "e.g. customer, item_code, Sales Invoice Item.item_code"
+  },
+  {
+   "fieldname": "trend_unit",
+   "fieldtype": "Select",
+   "label": "Trend By",
+   "options": "month\nweek\nquarter\nday\nyear",
+   "default": "month",
+   "depends_on": "eval:doc.result_type=='Trend'"
+  },
+  {
+   "fieldname": "list_fields",
+   "fieldtype": "Data",
+   "label": "Columns",
+   "depends_on": "eval:doc.result_type=='Records'",
+   "description": "Comma separated, e.g. name, customer, due_date, outstanding_amount"
+  },
+  {
+   "fieldname": "order_by",
+   "fieldtype": "Data",
+   "label": "Sort By",
+   "depends_on": "eval:doc.result_type=='Records'",
+   "description": "e.g. due_date asc"
+  },
+  {
+   "fieldname": "row_limit",
+   "fieldtype": "Int",
+   "label": "Rows",
+   "default": "10"
+  },
+  {
+   "fieldname": "column_break_lookup",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "date_field",
+   "fieldtype": "Data",
+   "label": "Date Field",
+   "description": "Dates in the question ('is mahine', 'last week') filter on this field, e.g. posting_date. Leave empty if dates do not apply."
+  },
+  {
+   "fieldname": "default_period",
+   "fieldtype": "Select",
+   "label": "When No Date Is Given",
+   "options": "All Time\nToday\nThis Week\nThis Month\nThis Quarter\nThis Fiscal Year",
+   "default": "All Time"
+  },
+  {
+   "fieldname": "filters",
+   "fieldtype": "Code",
+   "label": "Fixed Filters",
+   "options": "JSON",
+   "description": "JSON list, e.g. [[\"outstanding_amount\", \">\", 0]]. Use \"{user}\" for the person asking and \"{today}\" for today."
+  },
+  {
+   "fieldname": "answer_section",
+   "fieldtype": "Section Break",
+   "label": "Answer"
+  },
+  {
+   "fieldname": "answer_template",
+   "fieldtype": "Small Text",
+   "label": "Answer (English)",
+   "reqd": 1,
+   "description": "Placeholders: {value} {count} {period} {for} {names} {top_name} {top_value} {list} {rows} {best_period} {best_value} {latest_period} {latest_value}"
+  },
+  {
+   "fieldname": "column_break_answer",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "answer_template_hinglish",
+   "fieldtype": "Small Text",
+   "label": "Answer (Hinglish)",
+   "description": "Used when the question is in Hindi or Hinglish. Leave empty to always use English."
+  },
+  {
+   "fieldname": "suggestions",
+   "fieldtype": "Small Text",
+   "label": "Follow-up Questions",
+   "description": "One per line. Write 'English | Hinglish' to give both."
+  }
+ ],
+ "links": [],
+ "modified": "2026-10-27 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Bee Ai",
+ "name": "Bee AI Intent",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:title",
+ "title_field": "title",
+ "search_fields": "example_question",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1
+  }
+ ]
+}
